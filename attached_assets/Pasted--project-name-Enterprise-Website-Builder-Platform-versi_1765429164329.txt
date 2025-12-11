@@ -1,0 +1,241 @@
+{
+  "project": {
+    "name": "Enterprise Website Builder Platform",
+    "version": "2.1-enterprise",
+    "description": "A multi-tenant platform for users to create accounts, request websites, customize profiles, collaborate with AI, manage sites, access billing, and more."
+  },
+
+  "modules": {
+    "public_frontend": {
+      "landing_page": {
+        "design": "highly_creative",
+        "sections": [
+          "hero_banner",
+          "platform_overview",
+          "features_grid",
+          "pricing_tiers",
+          "faq",
+          "footer"
+        ],
+        "auth_buttons": ["login", "signup"]
+      }
+    },
+
+    "authentication": {
+      "methods": ["email_password", "google_oauth", "github_oauth"],
+      "security_features": {
+        "bot_protection": true,
+        "rate_limiting": true,
+        "ip_monitoring": true
+      },
+      "session_management": {
+        "persistent_login": true
+      },
+      "user_roles": ["user", "admin", "super_admin", "developer_team", "review_team"]
+    },
+
+    "user_profile": {
+      "base_fields": [
+        "full_name",
+        "email",
+        "company_name",
+        "profile_photo",
+        "phone_number",
+        "bio"
+      ],
+
+      "privacy_settings": [
+        "activity_visibility",
+        "email_notifications",
+        "security_alerts"
+      ],
+
+      "customization": {
+        "profile_theme": {
+          "options": [
+            "light_theme",
+            "dark_theme",
+            "gradient_theme",
+            "minimal_theme",
+            "enterprise_theme"
+          ]
+        },
+
+        "profile_layout": {
+          "options": [
+            "standard_layout",
+            "compact_layout",
+            "card_layout",
+            "two_column_layout"
+          ]
+        },
+
+        "cover_banner": {
+          "upload_custom_banner": true,
+          "preset_banners": [
+            "abstract",
+            "modern",
+            "tech",
+            "minimal",
+            "geometric"
+          ]
+        },
+
+        "profile_sections_management": {
+          "reordering": true,
+          "enable_disable_sections": true,
+          "custom_sections": [
+            "skills",
+            "portfolio",
+            "social_links",
+            "experience",
+            "achievements"
+          ]
+        },
+
+        "social_links": {
+          "fields": [
+            "linkedin",
+            "twitter",
+            "github",
+            "instagram",
+            "website_url"
+          ]
+        },
+
+        "portfolio_items": {
+          "allow_user_to_add_items": true,
+          "fields_per_item": [
+            "title",
+            "description",
+            "image",
+            "external_link",
+            "tags"
+          ]
+        }
+      }
+    },
+
+    "user_dashboard": {
+      "layout": {
+        "left_sidebar": [
+          "home",
+          "my_sites",
+          "requests",
+          "source",
+          "billing",
+          "profile_customization",
+          "settings",
+          "support_center"
+        ],
+        "center_area": "dynamic_tab_rendering"
+      },
+
+      "tabs": {
+        "profile_customization": {
+          "sections": [
+            "theme_selector",
+            "layout_selector",
+            "banner_customization",
+            "social_links_editor",
+            "portfolio_editor",
+            "reorder_sections",
+            "privacy_controls"
+          ],
+          "preview_mode": true,
+          "save_button": "save_profile_customizations"
+        },
+
+        "home": {
+          "requirements_input": "large_text_editor",
+          "options": {
+            "language_selector": "dropdown",
+            "build_modes": [
+              {
+                "id": "static",
+                "cost_level": "low"
+              },
+              {
+                "id": "dynamic",
+                "cost_level": "high",
+                "database_options": ["mongodb", "supabase", "postgres_cluster"]
+              }
+            ]
+          },
+          "actions": {
+            "submit_project_brief": "open_ai_planner_window"
+          }
+        },
+
+        "my_sites": {
+          "fields": [
+            "site_id",
+            "site_name",
+            "status",
+            "live_link",
+            "preview_link",
+            "delivery_date"
+          ]
+        },
+
+        "requests": {
+          "fields": [
+            "request_id",
+            "type",
+            "priority",
+            "status",
+            "assigned_team"
+          ]
+        }
+      }
+    },
+
+    "ai_planner": {
+      "workflow": [
+        "analyze_user_prompt",
+        "extract_requirements",
+        "generate_architecture_plan",
+        "interactive_editing",
+        "final_approval"
+      ],
+      "final_buttons": [
+        {
+          "label": "Submit Plan to Build",
+          "cost_level": "high"
+        },
+        {
+          "label": "Submit Plan to Preview",
+          "cost_level": "low"
+        }
+      ]
+    },
+
+    "admin_dashboard": {
+      "modules": {
+        "users_management": {
+          "fields": [
+            "user_id",
+            "email",
+            "custom_profile_settings",
+            "account_status"
+          ]
+        },
+        "requests_management": {
+          "workflow_states": [
+            "received",
+            "in_review",
+            "awaiting_user_clarification",
+            "approved",
+            "development",
+            "preview_ready",
+            "delivered"
+          ]
+        },
+        "system_logs": {
+          "audit_logs": true,
+          "admin_logs": true
+        }
+      }
+    }
+  }
+}
